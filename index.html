@@ -876,6 +876,46 @@
       color: var(--text3);
       font-weight: 500;
     }
+
+    /* ── PLANS GRID ── */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 0;
+    }
+
+    /* ── LOYALTY TABLE ── */
+    .loyalty-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 500px;
+    }
+    .loyalty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .loyalty-row:last-child { border-bottom: none; }
+    .loyalty-header {
+      background: var(--surface2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+    .loyalty-discount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -1060,9 +1100,9 @@
   <h2 class="section-title fade-in">Serviços & <span style="background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Pacotes</span></h2>
   <div class="divider fade-in"></div>
 
-
-
-  <div class="services-grid" style="margin-top:40px">
+  <!-- SERVIÇOS AVULSOS -->
+  <h3 class="packages-title fade-in" style="margin-top:0">🎛️ Serviços Avulsos</h3>
+  <div class="services-grid">
 
     <div class="service-card fade-in">
       <div class="service-icon">🎼</div>
@@ -1073,7 +1113,7 @@
         <li>STEMs inclusos</li>
         <li>Revisão básica inclusa</li>
         <li>Contrato de exclusividade digital</li>
-        <li>Qualquer gênero musical</li>
+        <li>Entrega em até 7 dias úteis</li>
       </ul>
       <div style="margin-top:20px">
         <a href="#contato" class="btn btn-ghost" style="width:100%;justify-content:center;font-size:0.85rem">Solicitar</a>
@@ -1084,12 +1124,13 @@
       <div class="badge-popular">Mais Pedido</div>
       <div class="service-icon">🎚️</div>
       <div class="service-name">Mixagem + Masterização</div>
-      <div class="service-price">R$ 200 – 380</div>
+      <div class="service-price">R$ 200 – 380 <span style="font-size:0.85rem;color:var(--text2);-webkit-text-fill-color:var(--text2)">/faixa</span></div>
       <ul class="service-features">
         <li>Tratamento completo por faixa</li>
         <li>Master pronta para streaming</li>
         <li>Até 2 rodadas de revisão</li>
         <li>Tratamento vocal incluso</li>
+        <li>Entrega em até 7 dias úteis</li>
       </ul>
       <div style="margin-top:20px">
         <a href="#contato" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.85rem">Solicitar</a>
@@ -1105,6 +1146,7 @@
         <li>Gravação (se necessário)</li>
         <li>Mix + Master inclusos</li>
         <li>Projeto de ponta a ponta</li>
+        <li>Entrega em até 7 dias úteis</li>
       </ul>
       <div style="margin-top:20px">
         <a href="#contato" class="btn btn-ghost" style="width:100%;justify-content:center;font-size:0.85rem">Solicitar</a>
@@ -1119,6 +1161,7 @@
         <li>Produção, mix ou negócios musicais</li>
         <li>Sessão focada e personalizada</li>
         <li>Material de apoio incluso</li>
+        <li>Entrega em até 7 dias úteis</li>
       </ul>
       <div style="margin-top:20px">
         <a href="#contato" class="btn btn-ghost" style="width:100%;justify-content:center;font-size:0.85rem">Solicitar</a>
@@ -1129,11 +1172,12 @@
       <div class="badge-popular" style="background:linear-gradient(135deg,#00d4ff,#7c3aff)">Novo</div>
       <div class="service-icon">🔑</div>
       <div class="service-name">Licença Não Exclusiva</div>
-      <div class="service-price">R$ 80 – 150 <span style="font-size:0.9rem;color:var(--text2);-webkit-text-fill-color:var(--text2)">/beat</span></div>
+      <div class="service-price">R$ 80 – 150 <span style="font-size:0.85rem;color:var(--text2);-webkit-text-fill-color:var(--text2)">/beat</span></div>
       <ul class="service-features">
         <li>Uso comercial limitado</li>
         <li>Sem cessão total de direitos</li>
         <li>Ótima entrada para novos artistas</li>
+        <li>Entrega em até 7 dias úteis</li>
       </ul>
       <div style="margin-top:20px">
         <a href="#contato" class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.85rem">Solicitar</a>
@@ -1142,8 +1186,14 @@
 
   </div>
 
-  <h3 class="packages-title fade-in">🎁 Bônus & Combos</h3>
+  <!-- PAGAMENTO AVULSO -->
+  <div class="services-intro fade-in" style="margin-top:24px">
+    <div class="services-intro-icon">💳</div>
+    <p>Pagamento via <strong>Pix ou transferência</strong>. <strong style="color:var(--accent2)">50%</strong> na confirmação + <strong style="color:var(--accent2)">50%</strong> na entrega.</p>
+  </div>
 
+  <!-- BÔNUS & COMBOS -->
+  <h3 class="packages-title fade-in">🎁 Bônus & Combos</h3>
   <div class="packages-grid">
 
     <div class="service-card fade-in">
@@ -1190,10 +1240,112 @@
 
   </div>
 
-  <div class="services-intro fade-in" style="margin-top:32px">
-    <div class="services-intro-icon">⚡</div>
-    <p>Entrega em menos de <strong>48h</strong> disponível com acréscimo de <strong style="color:var(--accent2)">20–30%</strong>. Me chama para combinar!</p>
+  <!-- PLANOS MENSAIS -->
+  <h3 class="packages-title fade-in">📅 Planos Mensais — Assinatura</h3>
+  <p class="section-sub fade-in" style="margin-bottom:32px">Contrato mínimo de 3 meses. Produções não usadas no mês passam para o seguinte enquanto o contrato estiver ativo.</p>
+
+  <div class="plans-grid fade-in">
+
+    <div class="service-card fade-in">
+      <div class="service-icon">🌱</div>
+      <div class="service-name">Starter</div>
+      <div class="service-price">R$ 1.500<span style="font-size:0.9rem;color:var(--text2);-webkit-text-fill-color:var(--text2)">/mês</span></div>
+      <div style="font-size:0.8rem;color:var(--accent2);font-weight:600;margin-bottom:14px">Até 2 produções completas/mês</div>
+      <ul class="service-features">
+        <li>Beat exclusivo + mix/master por faixa</li>
+        <li>Revisões ilimitadas</li>
+        <li>Direitos permanentes</li>
+        <li>STEMs inclusos</li>
+        <li>Calls sempre que precisar</li>
+      </ul>
+      <div style="margin-top:20px">
+        <a href="#contato" class="btn btn-ghost" style="width:100%;justify-content:center;font-size:0.85rem">Contratar</a>
+      </div>
+    </div>
+
+    <div class="service-card featured fade-in" style="transition-delay:0.1s">
+      <div class="badge-popular">Mais Completo</div>
+      <div class="service-icon">🎤</div>
+      <div class="service-name">Artista</div>
+      <div class="service-price">R$ 2.800<span style="font-size:0.9rem;color:var(--text2);-webkit-text-fill-color:var(--text2)">/mês</span></div>
+      <div style="font-size:0.8rem;color:var(--accent2);font-weight:600;margin-bottom:14px">Até 4 produções completas/mês</div>
+      <ul class="service-features">
+        <li>Beat exclusivo + mix/master por faixa</li>
+        <li>Revisões ilimitadas</li>
+        <li>Direitos permanentes</li>
+        <li>STEMs inclusos</li>
+        <li>Calls sempre que precisar</li>
+      </ul>
+      <div style="margin-top:20px">
+        <a href="#contato" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.85rem">Contratar</a>
+      </div>
+    </div>
+
+    <div class="service-card fade-in" style="transition-delay:0.2s">
+      <div class="service-icon">🏆</div>
+      <div class="service-name">Pro</div>
+      <div class="service-price">R$ 3.900<span style="font-size:0.9rem;color:var(--text2);-webkit-text-fill-color:var(--text2)">/mês</span></div>
+      <div style="font-size:0.8rem;color:var(--accent2);font-weight:600;margin-bottom:14px">Até 6 produções completas/mês</div>
+      <ul class="service-features">
+        <li>Beat exclusivo + mix/master por faixa</li>
+        <li>Revisões ilimitadas</li>
+        <li>Direitos permanentes</li>
+        <li>STEMs inclusos</li>
+        <li>Calls sempre que precisar</li>
+        <li>10% de desconto em extras</li>
+      </ul>
+      <div style="margin-top:20px">
+        <a href="#contato" class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.85rem">Contratar</a>
+      </div>
+    </div>
+
+    <div class="service-card fade-in" style="transition-delay:0.3s;border-style:dashed">
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">Plano Sob Medida</div>
+      <div class="service-price" style="font-size:1.1rem">Sob consulta</div>
+      <div style="font-size:0.8rem;color:var(--accent2);font-weight:600;margin-bottom:14px">Monte o pacote ideal pra você</div>
+      <ul class="service-features">
+        <li>Número de produções definido por você</li>
+        <li>Revisões ilimitadas</li>
+        <li>Direitos permanentes</li>
+        <li>STEMs inclusos</li>
+        <li>Calls sempre que precisar</li>
+        <li>10% de desconto em extras</li>
+      </ul>
+      <div style="margin-top:20px">
+        <a href="#contato" class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.85rem">Montar meu plano</a>
+      </div>
+    </div>
+
   </div>
+
+  <!-- FIDELIDADE -->
+  <h3 class="packages-title fade-in">🤝 Plano de Fidelidade</h3>
+  <p class="section-sub fade-in" style="margin-bottom:28px">Desconto progressivo em serviços adicionais fora do plano — válido desde o primeiro dia do contrato.</p>
+
+  <div class="loyalty-table fade-in">
+    <div class="loyalty-row loyalty-header">
+      <span>Duração do contrato</span>
+      <span>Desconto em adicionais</span>
+    </div>
+    <div class="loyalty-row">
+      <span>1 ano</span>
+      <span class="loyalty-discount">15%</span>
+    </div>
+    <div class="loyalty-row">
+      <span>2 anos</span>
+      <span class="loyalty-discount">30%</span>
+    </div>
+    <div class="loyalty-row">
+      <span>3 anos</span>
+      <span class="loyalty-discount">45%</span>
+    </div>
+    <div class="loyalty-row">
+      <span>4 anos</span>
+      <span class="loyalty-discount" style="color:var(--accent2)">60%</span>
+    </div>
+  </div>
+  <p class="fade-in" style="font-size:0.8rem;color:var(--text3);margin-top:12px">* Desconto aplicável exclusivamente a serviços adicionais fora do plano ativo. Não cumulativo com outros descontos. Cancelado em caso de rescisão antecipada.</p>
 
 </section>
 
